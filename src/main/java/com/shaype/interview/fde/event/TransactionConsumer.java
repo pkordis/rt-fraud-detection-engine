@@ -16,8 +16,8 @@ public class TransactionConsumer {
     private final ObjectMapper objectMapper;
 
     @KafkaListener(
-        topics = "new-transaction-topic",
-        groupId = "new-transaction-group"
+        topics = "card-transaction-topic",
+        groupId = "card-transaction-group"
     )
     public void processMessage(final String message) {
         log.debug("Received message: {}", message);

@@ -41,17 +41,6 @@ services:
     networks:
       - kafka-network
     restart: "no"
-    volumes:
-      - ./flyway/sql:/flyway/sql
-  flyway:
-    image: flyway/flyway:latest
-    depends_on:
-      - postgres
-    command: -url=jdbc:postgresql://postgres:5432/shaype -user=test -password=test -connectRetries=10 migrate
-    volumes:
-      - ./flyway/sql:/flyway/sql
-    networks:
-      - kafka-network
 networks:
   kafka-network:
     driver: bridge
