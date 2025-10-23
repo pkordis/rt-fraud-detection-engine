@@ -1,4 +1,4 @@
-package com.shaype.interview.fde.model.event;
+package com.shaype.interview.fde.model.service;
 
 public enum AccountType {
     BANK,

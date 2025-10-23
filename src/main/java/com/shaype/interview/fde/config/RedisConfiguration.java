@@ -1,6 +1,6 @@
 package com.shaype.interview.fde.config;
 
-import com.shaype.interview.fde.model.event.Transaction;
+import com.shaype.interview.fde.model.service.Transaction;
 import com.shaype.interview.fde.properties.RedisProperties;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;

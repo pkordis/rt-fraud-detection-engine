@@ -1,6 +1,6 @@
 package com.shaype.interview.fde.repository;
 
-import com.shaype.interview.fde.model.event.Transaction;
+import com.shaype.interview.fde.model.service.Transaction;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.redis.core.ListOperations;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -19,7 +19,7 @@ public class TransactionCachingRepository {
         return index != null;
     }
 
-    public List<Transaction> cacheByCardGuidAndGetAvailable(Transaction transaction) {
+    public List<Transaction> cacheByCardGuidAndGetAvailable(final Transaction transaction) {
         final String cardGuid = transaction.getCard().getGuid();
         final ListOperations<String, Transaction> listOperations = redisTemplateForTransaction.opsForList();
         // Do cache and get index

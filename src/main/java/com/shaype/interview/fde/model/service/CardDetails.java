@@ -1,12 +1,14 @@
-package com.shaype.interview.fde.model.event;
+package com.shaype.interview.fde.model.service;
 
-import lombok.Data;
-import lombok.Getter;
+import lombok.*;
 
 import java.math.BigDecimal;
 import java.util.Date;
 
 @Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class CardDetails {
     @Getter(lazy = true)
     private final String guid = initGuid();
@@ -17,8 +19,7 @@ public class CardDetails {
     private String cvv;
     private Network network;
     private Type type;
-    private BigDecimal creditLimit;
-    private BigDecimal dailyLimit;
+    private BigDecimal limit; // when type == CREDIT, this represents the credit limit, otherwise the daily spend limit
 
     private String initGuid() {
         return getNumber() + getCvv();
