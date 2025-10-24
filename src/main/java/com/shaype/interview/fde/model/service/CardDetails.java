@@ -22,7 +22,7 @@ public class CardDetails {
     private BigDecimal limit; // when type == CREDIT, this represents the credit limit, otherwise the daily spend limit
 
     private String initGuid() {
-        return getNumber() + getCvv();
+        return getNumber() + ":" + getCvv();
     }
 
     public enum Network {

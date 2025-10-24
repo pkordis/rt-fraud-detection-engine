@@ -1,5 +1,6 @@
 package com.shaype.interview.fde.event;
 
+import com.shaype.interview.fde.repository.SuspiciousTransactionAuditRepository;
 import com.shaype.interview.fde.repository.TransactionCachingRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -11,6 +12,7 @@ import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
 
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.stream.Stream;
 
@@ -26,17 +28,31 @@ public class DemoDataTransactionProducer implements ApplicationRunner {
     private static final String TOPIC = "card-transaction-topic";
     private final KafkaTemplate<String, String> kafkaTemplate;
     private final TransactionCachingRepository transactionCachingRepository;
+    private final SuspiciousTransactionAuditRepository suspiciousTransactionAuditRepository;
 
     @Override
     public void run(final ApplicationArguments args) throws Exception {
         // Clear cache
         transactionCachingRepository.clear();
 
+        // Clear audits
+        suspiciousTransactionAuditRepository.deleteAll();
+
         // Load data
-        try (final Stream<String> jsonLines = Files.lines(
-            Paths.get("data/transactions/4111111111111111/transactions.json"))
-        ) {
+        try (final Stream<Path> files = Files.walk(Paths.get("data/transactions"))) {
+            files.forEach(file -> {
+                if (Files.isRegularFile(file) && file.toString().endsWith(".jsonl")) {
+                    processFile(file);
+                }
+            });
+        }
+    }
+
+    private void processFile(final Path path) {
+        try (final Stream<String> jsonLines = Files.lines(path)) {
             jsonLines.forEach(this::sendTransaction);
+        } catch (final Exception e) {
+            log.error("Failed to process file: {}", path, e);
         }
     }
 
